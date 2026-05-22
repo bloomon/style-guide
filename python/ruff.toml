@@ -15,8 +15,9 @@ extend-exclude = [
 src = ["src", "tests"]
 
 [format]
-quote-style = "double"
 indent-style = "space"
+nested-string-quote-style = "preferred"
+quote-style = "double"
 skip-magic-trailing-comma = false
 
 [lint]
@@ -26,7 +27,6 @@ select = [
     "C90", # mccabe
     "DJ",  # flake8-django
     "E",   # pycodestyle
-    "ERA", # eradicate
     "F",   # pyflakes
     "I",   # isort
     "PGH", # pygrep-hooks
@@ -44,7 +44,7 @@ ignore = [
     "C901",  # McCabe complexity check
     "E741",  # ambiguous-variable-name
 ]
-unfixable = ["B", "ERA", "PIE", "PT"]
+unfixable = ["B", "PIE", "PT"]
 
 [lint.flake8-annotations]
 allow-star-arg-any = true
