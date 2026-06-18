@@ -1,12 +1,14 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.5.0/schema.json",
   "vcs": {
-    "enabled": true,
     "clientKind": "git",
-    "defaultBranch": "master"
+    "defaultBranch": "master",
+    "enabled": true
   },
   "files": {
-    "includes": ["src/**"]
+    "includes": [
+      "src/**"
+    ]
   },
   "assist": {
     "actions": {
@@ -18,57 +20,63 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "preset": "recommended",
       "a11y": {
-        "useKeyWithClickEvents": "off",
+        "noSvgWithoutTitle": "off",
         "useButtonType": "off",
-        "noSvgWithoutTitle": "off"
+        "useKeyWithClickEvents": "off"
       },
       "correctness": {
-        "noUnusedVariables": "error",
+        "noChildrenProp": "off",
         "noUnusedImports": "error",
-        "noChildrenProp": "off"
+        "noUnusedVariables": "error"
       },
-      "suspicious": {
-        "noExplicitAny": "off"
-      },
+      "preset": "recommended",
       "style": {
         "noNonNullAssertion": "off",
         "useSelfClosingElements": {
           "level": "warn",
           "fix": "safe"
         }
+      },
+      "suspicious": {
+        "noExplicitAny": "off",
+        "useIterableCallbackReturn": {
+          "level": "error",
+          "options": {
+            "allowImplicit": true
+          }
+        }
       }
     }
   },
   "formatter": {
+    "attributePosition": "auto",
+    "bracketSpacing": true,
     "enabled": true,
     "formatWithErrors": false,
     "indentStyle": "space",
     "indentWidth": 2,
-    "lineWidth": 88,
     "lineEnding": "lf",
-    "bracketSpacing": true,
-    "attributePosition": "auto"
+    "lineWidth": 88
   },
   "javascript": {
     "formatter": {
-      "trailingCommas": "es5",
-      "semicolons": "always",
-      "quoteStyle": "single",
-      "jsxQuoteStyle": "double",
-      "quoteProperties": "asNeeded",
       "arrowParentheses": "always",
       "attributePosition": "auto",
-      "bracketSpacing": true
+      "bracketSpacing": true,
+      "jsxQuoteStyle": "double",
+      "quoteProperties": "asNeeded",
+      "quoteStyle": "single",
+      "semicolons": "always",
+      "trailingCommas": "es5"
     }
   },
   "json": {
-    "parser": {
-      "allowComments": true
-    },
     "formatter": {
       "enabled": true
+    },
+    "parser": {
+      "allowComments": true
     }
   }
 }
